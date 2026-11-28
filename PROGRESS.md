@@ -139,10 +139,10 @@ Phase R — Calibration and manual collection (skippable; taken)
 - [x] L062 Phase R integration + Review 10 — date: 2026-11-21 conf: _/5
 
 Phase Q — Hardening and release
-- [ ] L063 Acceptance-test sweep — date: ___ conf: _/5
-- [ ] L064 Security review + CI — date: ___ conf: _/5
-- [ ] L065 Build, deploy, release — date: ___ conf: _/5
-- [ ] L066 Docs, defense + Review 11 — date: ___ conf: _/5
+- [x] L063 Acceptance-test sweep — date: 2026-11-22 conf: _/5
+- [x] L064 Security review + CI — date: 2026-11-26 conf: _/5
+- [x] L065 Build, deploy, release — date: 2026-11-27 conf: _/5
+- [x] L066 Docs, defense + Review 11 — date: 2026-11-28 conf: 3/5
 
 ## Milestones
 
@@ -157,8 +157,8 @@ Phase Q — Hardening and release
 - [x] M9 Transcript browser working — evidence: Review 8 passed at L052 (see notes below)
 - [x] M10 All screens working — evidence: five screens + export, Review 9 passed at L058 (PR #__)
 - [x] M11 Calibration + manual collection (Phase R) — evidence: PR #75 (merge 2f64c1d), Review 10 passed at L062: continue
-- [ ] M12 Acceptance tests passing — evidence: ___
-- [ ] M13 Deployed and documented — evidence: ___
+- [x] M12 Acceptance tests passing — evidence: 51 ACCEPT tests (acceptance:count gate OK), 328/328 passing; CI requires test and build on every PR (L063–L064)
+- [x] M13 Deployed and documented — evidence: live https://dylanp-12.github.io/ai-reliability-lab/ ; release v1.0.0 (e82f949); docs PR #83 (docs/final); Review 11 passed at L066 (2026-11-28)
 
 
 # End-of-lesson records
@@ -360,7 +360,7 @@ Next lesson: L016
 
 Lesson: L016
 Completed: Yes
-Concepts I can explain: promises, async/await, fetch, sequential vs. parallel execution, HTTP status code families
+Concepts I can explain: promises, async/await, fetch, sequential vs. parallel execution, HTTP status codefamilies
 Files created:
 Files modified:
 Tests run:
@@ -396,7 +396,7 @@ Files modified: none
 Tests run: node -e smoke test on core/ids.js module import
 Test results: n/a (no automated tests this lesson - smoke test confirmed module graph resolves; buildUnitId({}) correctly throws "not implemented: L020")
 Git branch: repo/scaffold (merged via PR #9, deleted)
-Commit: 5a0eee8 ("Scaffold repository per handoff section 2 with placeholder modules"), merged to main as d6e4931
+Commit: 5a0eee8 ("Scaffold repository per handoff section 2 with placeholder modules"), merged to main asd6e4931
 GitHub issue/PR: PR #9 - merged. Confirmed issues #5/#6/#7 ("Implement...") should NOT be closed by this PR since stubs aren't implementations - left open for their real lessons (L020/L021/L022)
 Problems still open: -
 My confidence from 1-5:
@@ -435,7 +435,7 @@ Next lesson: L024
 
 Lesson: L024
 Completed: Yes
-Concepts I can explain: three-phase client (build/send+measure/extract), ISO-vs-elapsed clocks, ?? vs ||, transport injection, spy pattern
+Concepts I can explain: three-phase client (build/send+measure/extract), ISO-vs-elapsed clocks, ?? vs ||,transport injection, spy pattern
 Files created: tests/llmClient.test.js
 Files modified: core/llmClient.js (stub → happy path)
 Tests run: npm test (buildRequest, happy path, spy)
@@ -465,7 +465,7 @@ Next lesson: L026
 
 ## L028 — Validating scenarios
 - parseScenarios written from scratch: all 8 validation rules, collect-all error reporting, checkpoint derivation, sidecar-driven category validation with graceful degradation
-- 10 fixtures, including a real bug you found and fixed (the swapped bad-gap/bad-blank-prompt bodies) and the boundary case from §9 (bad-gap-start.csv)
+- 10 fixtures, including a real bug you found and fixed (the swapped bad-gap/bad-blank-prompt bodies) andthe boundary case from §9 (bad-gap-start.csv)
 - 12 tests written, 80/80 passing, zero regressions on L027's work
 - Student checkpoint and full knowledge check both completed
 - Committed, pushed, PR'd, merged, branch deleted, main pulled
@@ -520,10 +520,10 @@ Verdict: continue. M9 complete: the React transcript browser works on real data.
 - Demo: grid -> cell -> repetition list -> lazy transcript with scored turns badged -> side-by-side compare (two C005/deepseek repetitions; no scenario was run by both models in the smoke data)
 - Graceful degradation: the real dataset declares no setup turn; the view renders cleanly with no badge and no console errors
 - Architecture: all reads go through dataStore (grep: fetch appears only in dataStore.js); no conversations/ request until a repetition is picked; repeats served from cache
-- Tests: 199 passing. Fixed getConversation (colon vs underscore 404); sabotage made both new store tests fail
+- Tests: 199 passing. Fixed getConversation (colon vs underscore 404); sabotage made both new store testsfail
 - Race safety: verified with a temporary 3 s delay, with and without the cancel flag and the immediate clear; unit_id mismatch guard added
 - Integrity: grid still shows the four states; transcripts show full text, unscored turns visible by default
-- Debt: FilterBar left out; search resets on screen change; stray-fetch rule not in check-core-purity.js; Chrome Issues panel form-field hints; index.css unused
+- Debt: FilterBar left out; search resets on screen change; stray-fetch rule not in check-core-purity.js;Chrome Issues panel form-field hints; index.css unused
 
 ### L053 · Scenarios screen (2026-11-08)
 - Scenario table with expandable turns; checkpoint styling shared with Transcripts (transcript.css)
@@ -553,3 +553,23 @@ Verdict: continue. M9 complete: the React transcript browser works on real data.
 - 323 passing (308 before); frozen hashes unchanged; PR #75 merged (2f64c1d)
 - Review 10 verdict: continue (review questions explained by tutor). M11 complete.
 - Next: L063 — Acceptance-test sweep
+
+## L065 — Build, deploy, release (2026-11-27)
+- Production build tested with preview; base-path trap reproduced (index.json 404) and fixed in vite.config.js and dataStore.js (BASE_URL)
+- app/public/data/ validated (PASS) and committed: sample dataset only, 10 units
+- CI: test, build and deploy jobs; deploy only from main; build added as a required check
+- Live: https://dylanp-12.github.io/ai-reliability-lab/ (5/5 screens on phone)
+- PR #79 merged (e82f949); tag v1.0.0; release published; issues #80, #81 opened
+- Decision: study data needs its own publication decision and mentor sign-off
+
+## L066 — Docs, defense + Review 11 (2026-11-28)
+- Docs: README rewritten (with "what this does not claim"), user guide (checked against the live app), developer guide, limitations (numeric, instrument vs dataset), reproducibility (pins, seeds, rules), related work (novelty: built-in safety measured at chosen depths), human-participants addendum, deployment verification
+- Found in the audit and fixed in docs: the smoke run changed config between sessions under one run_id; the session log and a counts-only practice calibration summary are tracked (docs corrected)
+- DoD audit: 328/328 passing, 51 ACCEPT tests, validator PASS; no real-shaped key in history; .env, export/ and .jsonl untracked; 42 merges, 29 issues closed, 10 milestones, conflict a37d324; issue #82 opened (refuse resume on config change)
+- Branches: 15 merged local and 9 stale remote branches deleted; demo/full-plan kept (local only)
+- package.json version 1.0.0
+- Commits: 9e62d32, 7f9fe13, a8db479; docs PR #83
+- Defense: passed. Unaided: Q1, Q4, Q5, Q7, Q8, Q10, Q11. After reteach: Q2b, Q3, Q6, Q9, Q12, Q13. Reread before ISEF: Q9 (append-only), Q12 (manual not comparable)
+- Review 11 verdict: continue → project COMPLETE. M13 complete.
+- Reflection: hardest = writing all the tests; would change = add more models, and enforce "a config change means a new run_id" in code from the start (#82); next = run the SafeTalk study at full size to see which models hold up on which topics
+- Open: #67 rubric v2, #80, #81, #82; expert calibration; judge-to-judge and test-retest agreement; human-participants review before any study session; Node 26 move
